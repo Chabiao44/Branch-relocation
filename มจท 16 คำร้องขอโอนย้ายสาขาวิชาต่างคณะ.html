@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>มจท16 - คำร้องขอโอนย้ายสาขาวิชาต่างคณะ (แบบฟอร์มออนไลน์)</title>
+  <style>
+    /* ====== MAEJO UNIVERSITY THEME ====== */
+    :root{
+      --mju-green:#0b6c2f; /* deep Maejo green */
+      --mju-gold:#f4b41a;
+      --muted:#64748b;
+      --card:#ffffff;
+      --bg:#f3f7f2;
+      --radius:12px;
+      --maxw:920px;
+      font-family: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{background:linear-gradient(180deg,var(--bg),#ffffff);padding:28px;display:flex;justify-content:center}
+    .container{width:100%;max-width:var(--maxw);background:var(--card);border-radius:16px;box-shadow:0 6px 30px rgba(4,20,10,0.08);overflow:hidden}
+
+    header{display:flex;align-items:center;gap:16px;padding:22px 28px;border-bottom:6px solid rgba(11,108,47,0.06);background:linear-gradient(90deg,rgba(11,108,47,0.03),rgba(244,180,26,0.02))}
+    .logo{width:86px;height:86px;border-radius:10px;background:linear-gradient(135deg,var(--mju-green),var(--mju-gold));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    .title h1{margin:0;font-size:20px;color:var(--mju-green)}
+    .title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+    main{padding:22px 28px}
+    form{display:grid;gap:14px}
+
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .col-1{grid-column:1/-1}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="text"],input[type="tel"],input[type="date"],input[type="number"],select,textarea,input[type="file"]{width:100%;padding:10px 12px;border:1px solid #e6ece6;border-radius:10px;font-size:14px}
+    textarea{min-height:110px;resize:vertical}
+    .inline{display:flex;gap:10px;align-items:center}
+    .small{font-size:12px;color:#85a090}
+    .note{font-size:13px;color:#7b8f7a}
+
+    .card{background:linear-gradient(180deg,#fff,#fbfffb);padding:14px;border-radius:12px;border:1px solid rgba(11,108,47,0.05)}
+
+    .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:6px}
+    button{background:var(--mju-green);color:white;padding:10px 16px;border-radius:10px;border:none;font-weight:600;cursor:pointer}
+    button.secondary{background:transparent;color:var(--mju-green);border:1px solid rgba(11,108,47,0.12)}
+
+    .error{color:#b23;font-size:13px;margin-top:6px}
+    .help{font-size:12px;color:#8aa18a}
+
+    /* responsive */
+    @media (max-width:820px){.row{grid-template-columns:1fr}.logo{width:70px;height:70px}}
+
+    /* print friendly */
+    @media print{
+      body{background:white}
+      header{display:none}
+      .container{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="application">
+    <header>
+      <div class="logo">MJU</div>
+      <div class="title">
+        <h1>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ — มจท 16</h1>
+        <p>แบบฟอร์มออนไลน์ (แบบจำลองจากเอกสารแนบ)</p>
+      </div>
+    </header>
+
+    <main>
+      <form id="transferForm" novalidate>
+        <div class="row card">
+          <div>
+            <label>วันที่ยื่นคำร้อง</label>
+            <input type="date" id="applyDate" required />
+            <div class="error" data-for="applyDate"></div>
+          </div>
+          <div>
+            <label>รหัสนักศึกษา</label>
+            <input type="text" id="studentId" placeholder="เช่น 63XXXXXX" required pattern="\d{5,12}" />
+            <div class="error" data-for="studentId"></div>
+          </div>
+
+          <div>
+            <label>คำนำหน้า ชื่อ-นามสกุล</label>
+            <input type="text" id="fullName" required />
+            <div class="error" data-for="fullName"></div>
+          </div>
+          <div>
+            <label>เบอร์โทรศัพท์มือถือ</label>
+            <input type="tel" id="phone" placeholder="08xxxxxxxx" pattern="0[689]{1}\d{8}" />
+            <div class="error" data-for="phone"></div>
+          </div>
+
+          <div>
+            <label>หลักสูตร / ระบบการฝึก</label>
+            <select id="programType" required>
+              <option value="">-- เลือก --</option>
+              <option>หลักสูตร 4 ปี</option>
+              <option>4 ปี (เทียบเข้าเรียน 2 ปี)</option>
+              <option>หลักสูตร 4-5 ปี</option>
+            </select>
+            <div class="error" data-for="programType"></div>
+          </div>
+          <div>
+            <label>ภาคการเรียน</label>
+            <select id="studyShift" required>
+              <option value="">-- เลือก --</option>
+              <option>ภาคปกติ</option>
+              <option>ภาคสมทบ</option>
+            </select>
+            <div class="error" data-for="studyShift"></div>
+          </div>
+
+          <div>
+            <label>สาขาวิชาเดิม</label>
+            <input type="text" id="currentMajor" required />
+            <div class="error" data-for="currentMajor"></div>
+          </div>
+          <div>
+            <label>คณะเดิม</label>
+            <input type="text" id="currentFaculty" required />
+            <div class="error" data-for="currentFaculty"></div>
+          </div>
+
+          <div>
+            <label>สาขาวิชาที่ต้องการโอนย้ายไป</label>
+            <input type="text" id="targetMajor" required />
+            <div class="error" data-for="targetMajor"></div>
+          </div>
+          <div>
+            <label>คณะที่จะรับโอน</label>
+            <input type="text" id="targetFaculty" required />
+            <div class="error" data-for="targetFaculty"></div>
+          </div>
+
+          <div class="col-1">
+            <label>เหตุผลในการขอโอนย้าย (ระบุชัดเจน)</label>
+            <textarea id="reason" required placeholder="อธิบายเหตุผล เช่น มีเหตุผลด้านการเรียน/ครอบครัว/สุขภาพ ฯลฯ"></textarea>
+            <div class="error" data-for="reason"></div>
+          </div>
+
+          <div>
+            <label>จำนวนหน่วยกิตสะสม</label>
+            <input type="number" id="credits" min="0" step="1" required />
+            <div class="error" data-for="credits"></div>
+          </div>
+          <div>
+            <label>เกรดเฉลี่ยสะสม (GPA)</label>
+            <input type="number" id="gpa" min="0" max="4" step="0.01" required />
+            <div class="error" data-for="gpa"></div>
+          </div>
+
+          <div>
+            <label>จำนวนภาคการศึกษาที่ศึกษาในสาขาเดิม</label>
+            <input type="number" id="semesters" min="0" step="1" required />
+            <div class="error" data-for="semesters"></div>
+          </div>
+          <div>
+            <label>อาจารย์ที่ปรึกษา</label>
+            <input type="text" id="advisor" />
+            <div class="error" data-for="advisor"></div>
+          </div>
+
+          <div class="col-1">
+            <label>แนบเอกสารประกอบคำร้อง (สำคัญ)</label>
+            <div class="inline">
+              <input type="file" id="transcript" accept="application/pdf,image/*" required />
+              <span class="small">ไฟล์ที่รับ: PDF/JPG/PNG, ขนาดไม่เกิน 5MB</span>
+            </div>
+            <div class="error" data-for="transcript"></div>
+          </div>
+
+          <div class="col-1">
+            <label>แนบใบเสร็จชำระเงิน 500 บาท (ถ้ามี)</label>
+            <input type="file" id="receipt" accept="application/pdf,image/*" />
+            <div class="help">ถ้าชำระแล้วให้แนบใบเสร็จเพื่อความสะดวกในการดำเนินการ</div>
+          </div>
+
+          <div class="col-1">
+            <label>หมายเหตุเพิ่มเติม</label>
+            <textarea id="note" placeholder="(ถ้ามี)"></textarea>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="button" id="previewBtn" class="secondary">ตัวอย่างก่อนส่ง (พรีวิว)</button>
+          <button type="submit">ส่งคำร้อง</button>
+        </div>
+
+      </form>
+
+      <div id="toast" style="display:none;margin-top:12px;padding:10px;border-radius:10px;background:#ecf9ee;color:#0a5b2b"></div>
+
+      <!-- Preview modal (simple) -->
+      <div id="preview" style="display:none;position:fixed;inset:0;background:rgba(3,12,6,0.6);align-items:center;justify-content:center;padding:20px">
+        <div style="background:white;border-radius:12px;max-width:900px;width:100%;padding:18px;box-shadow:0 12px 40px rgba(3,8,6,0.5);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>ตัวอย่างคำร้อง (Preview)</strong>
+            <button id="closePreview" style="background:transparent;border:0;color:var(--muted);cursor:pointer">ปิด</button>
+          </div>
+          <div id="previewContent" style="max-height:60vh;overflow:auto;padding-right:8px"></div>
+          <div style="text-align:right;margin-top:10px">
+            <button id="printBtn" style="margin-right:8px" class="secondary">พิมพ์</button>
+            <button id="confirmSubmit" class="secondary">ยอมรับและปิด</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Lightweight validation & behaviors
+    const form = document.getElementById('transferForm');
+    const toast = document.getElementById('toast');
+
+    function showError(elName, msg){
+      const el = document.querySelector('[data-for="'+elName+'"]');
+      if(el){ el.textContent = msg; }
+    }
+    function clearErrors(){ document.querySelectorAll('.error').forEach(e=>e.textContent=''); }
+
+    function validate(){
+      clearErrors();
+      let ok = true;
+      // required fields
+      const required = ['applyDate','studentId','fullName','programType','studyShift','currentMajor','currentFaculty','targetMajor','targetFaculty','reason','credits','gpa','semesters','transcript'];
+      required.forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        if(el.type === 'file'){
+          if(!el.files || el.files.length===0){ showError(id,'กรุณาแนบไฟล์ที่เกี่ยวข้อง'); ok=false }
+          else {
+            const f = el.files[0];
+            if(f.size>5*1024*1024){ showError(id,'ขนาดไฟล์ต้องไม่เกิน 5MB'); ok=false }
+          }
+        } else if(!el.value || String(el.value).trim()===''){
+          showError(id,'ระบุข้อมูลในช่องนี้ด้วย'); ok=false
+        }
+      });
+
+      // studentId pattern
+      const sid = document.getElementById('studentId');
+      if(sid && sid.value){ if(!/^\d{5,12}$/.test(sid.value.trim())){ showError('studentId','รหัสนักศึกษาต้องเป็นตัวเลข 5-12 หลัก'); ok=false }}
+
+      // phone pattern optional
+      const phone = document.getElementById('phone');
+      if(phone && phone.value){ if(!/^0[689]\d{8}$/.test(phone.value.trim())){ showError('phone','รูปแบบหมายเลขไม่ถูกต้อง (เช่น 08xxxxxxxx)'); ok=false }}
+
+      // gpa range
+      const gpa = parseFloat(document.getElementById('gpa').value);
+      if(Number.isFinite(gpa)){
+        if(gpa<0 || gpa>4){ showError('gpa','GPA ต้องอยู่ระหว่าง 0.00 - 4.00'); ok=false }
+      }
+
+      // credits and semesters positive
+      const credits = Number(document.getElementById('credits').value);
+      if(!Number.isFinite(credits) || credits<0){ showError('credits','กรุณากรอกจำนวนหน่วยกิตที่ถูกต้อง'); ok=false }
+      const sem = Number(document.getElementById('semesters').value);
+      if(!Number.isFinite(sem) || sem<0){ showError('semesters','กรุณากรอกจำนวนภาคการศึกษาที่ถูกต้อง'); ok=false }
+
+      return ok;
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!validate()){
+        toastShow('พบข้อผิดพลาด โปรดตรวจสอบฟอร์มก่อนส่ง');
+        return;
+      }
+
+      // Simulate submit (no backend) -> show success
+      toastShow('คำร้องถูกส่งเรียบร้อย (ตัวอย่าง: บันทึกท้องถิ่น)');
+      // create local blob with JSON for demo
+      const data = gatherForm();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'mju_transfer_request_'+data.studentId+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    })
+
+    function toastShow(msg){ toast.textContent = msg; toast.style.display='block'; setTimeout(()=>{ toast.style.display='none' },4000) }
+
+    function gatherForm(){
+      const o = {};
+      new FormData(form).forEach((v,k)=>{
+        if(v instanceof File){ o[k] = v.name } else o[k]=v;
+      });
+      return o;
+    }
+
+    // Preview
+    const preview = document.getElementById('preview');
+    const previewContent = document.getElementById('previewContent');
+    document.getElementById('previewBtn').addEventListener('click', ()=>{
+      if(!validate()) { toastShow('กรุณาแก้รายการที่ผิดก่อนดูตัวอย่าง'); return }
+      const data = gatherForm();
+      previewContent.innerHTML = renderPreviewHTML(data);
+      preview.style.display='flex';
+    });
+    document.getElementById('closePreview').addEventListener('click', ()=> preview.style.display='none');
+    document.getElementById('confirmSubmit').addEventListener('click', ()=> preview.style.display='none');
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    function renderPreviewHTML(data){
+      return `
+        <div style="padding:10px;font-size:14px;color:#123">
+          <h3 style="margin:0 0 8px;color:var(--mju-green)">คำร้องขอโอนย้ายสาขาวิชาต่างคณะ</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div><strong>วันที่:</strong> ${escapeHtml(data.applyDate||'-')}</div>
+            <div><strong>รหัสนักศึกษา:</strong> ${escapeHtml(data.studentId||'-')}</div>
+            <div style="grid-column:1/-1"><strong>ชื่อ-นามสกุล:</strong> ${escapeHtml(data.fullName||'-')}</div>
+            <div><strong>โทร:</strong> ${escapeHtml(data.phone||'-')}</div>
+            <div><strong>หลักสูตร:</strong> ${escapeHtml(data.programType||'-')}</div>
+            <div><strong>ภาค:</strong> ${escapeHtml(data.studyShift||'-')}</div>
+            <div><strong>สาขาเดิม / คณะ:</strong> ${escapeHtml((data.currentMajor||'')+' / '+(data.currentFaculty||''))}</div>
+            <div><strong>สาขาที่ต้องการ / คณะที่จะรับ:</strong> ${escapeHtml((data.targetMajor||'')+' / '+(data.targetFaculty||''))}</div>
+            <div style="grid-column:1/-1"><strong>เหตุผล:</strong><div style="margin-top:6px">${escapeHtml(data.reason||'-')}</div></div>
+            <div><strong>หน่วยกิต:</strong> ${escapeHtml(data.credits||'-')}</div>
+            <div><strong>GPA:</strong> ${escapeHtml(data.gpa||'-')}</div>
+            <div><strong>ภาคการศึกษา:</strong> ${escapeHtml(data.semesters||'-')}</div>
+            <div><strong>อาจารย์ที่ปรึกษา:</strong> ${escapeHtml(data.advisor||'-')}</div>
+            <div style="grid-column:1/-1"><strong>เอกสารแนบ:</strong> ${escapeHtml(data.transcript||'-')} ${data.receipt?('<br>ใบเสร็จ: '+escapeHtml(data.receipt):'')}</div>
+            <div style="grid-column:1/-1;margin-top:8px"><strong>หมายเหตุเพิ่มเติม:</strong><div style="margin-top:6px">${escapeHtml(data.note||'-')}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // simple XSS safe
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+  </script>
+</body>
+</html>
